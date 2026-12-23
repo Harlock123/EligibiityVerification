@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Elig.Console's icon: a member's insurance card with a medical cross, and the green check of an eligibility
+       answer, on the dark panel the AVA apps share.
+       The source of AppIcon.ico, AppIcon.png and AppIcon.icns: run make-icons.sh after changing it.
+       AppIcon-small.svg is the same picture with fewer lines, for 24 px and under. -->
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24283b"/>
+      <stop offset="1" stop-color="#16161e"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3e9ff"/>
+      <stop offset="1" stop-color="#b4c2ee"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#panel)"/>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="51.5" fill="none" stroke="#7aa2f7" stroke-opacity="0.55" stroke-width="5"/>
+
+  <!-- the member card -->
+  <rect x="30" y="58" width="196" height="128" rx="18" fill="url(#card)"/>
+  <rect x="30" y="58" width="196" height="30" rx="18" fill="#3d59a1"/>
+  <rect x="30" y="74" width="196" height="14" fill="#3d59a1"/>
+  <!-- the medical cross -->
+  <path d="M68 104 H88 V120 H104 V140 H88 V156 H68 V140 H52 V120 H68 Z" fill="#f7768e"/>
+  <!-- the card's lines of text -->
+  <g stroke="#565f89" stroke-width="10" stroke-linecap="round">
+    <path d="M124 112 H200"/>
+    <path d="M124 134 H184"/>
+    <path d="M124 156 H160"/>
+  </g>
+
+  <!-- the eligibility answer: covered -->
+  <circle cx="184" cy="184" r="44" fill="#1a1b26" stroke="#1a1b26" stroke-width="8"/>
+  <circle cx="184" cy="184" r="40" fill="#9ece6a"/>
+  <path d="M164 186 L178 200 L206 170" fill="none" stroke="#1a1b26" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

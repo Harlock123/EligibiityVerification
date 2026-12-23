@@ -18,8 +18,9 @@ dotnet run --project Elig.Console/Elig.Console.csproj      # interactive menu; n
 sqlcmd -S localhost -d EligibilityVerification -i DBScripts/eligibility_verification_schema_mssql.sql
 ```
 
-There are no tests yet. The console reads `appsettings.json` from the current directory, so run it from a folder
-that has one (the project copies it to the build output).
+There are no tests yet. The console reads `appsettings.json` from beside the program and then from the current
+folder (the later one wins); with neither it falls back to a built-in localhost connection string.
+`Elig.Console --version` (or `-v`) prints `Elig.Console <version>` and exits before touching the database.
 
 ## Layout
 
@@ -51,6 +52,19 @@ that has one (the project copies it to the build output).
   number from the request id; the README lists this and other gaps under production considerations.
 - **No real data.** Members carry SSNs and member ids in plain text. Use only made-up records and keep generated
   EDI files out of the repository.
+- **The icon** is drawn in `Elig.Console/Assets/AppIcon.svg` (and `AppIcon-small.svg`, on a pixel grid for 16 to
+  24 px). `Assets/make-icons.sh` renders them into `AppIcon.ico` (the .exe's `ApplicationIcon`), `AppIcon.png`
+  and `AppIcon.icns`; commit what it writes. It is a console program, so there is no window icon, desktop entry
+  or macOS app bundle.
+- **One self-extracting file.** CI (`.github/workflows/build.yml`) publishes self-contained single files with
+  `IncludeNativeLibrariesForSelfExtract` and `IncludeAllContentForSelfExtract` for win-x64/arm64, linux-x64/arm64
+  and osx-x64/arm64 (macOS on a `macos-15` runner, where the arm64 one must print its version), and
+  `tools/check_single_file.py` checks that SQL Server's native `Microsoft.Data.SqlClient.SNI.dll` is packed into
+  the Windows ones. `appsettings.json` is `ExcludeFromSingleFile` and ships beside the program: never read
+  settings from `AppContext.BaseDirectory`, which is the temporary unpack folder.
+- **Releases.** The version is `<Version>` in `Elig.Console/Elig.Console.csproj`. Pushes to `Main` refresh the
+  `latest` pre-release; a `v*` tag makes a release whose notes start with `packaging/release-install.md` (keep it
+  in step with the README's download section).
 
 ## Making a change
 

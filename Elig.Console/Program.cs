@@ -10,13 +10,33 @@ class Program
 {
     static async Task Main(string[] args)
     {
+        if (args.Length > 0 && (args[0] == "--version" || args[0] == "-v"))
+        {
+            var version = typeof(Program).Assembly
+                .GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false)
+                .OfType<System.Reflection.AssemblyInformationalVersionAttribute>()
+                .FirstOrDefault()?.InformationalVersion.Split('+')[0] ?? "0.0.0";
+            System.Console.WriteLine($"Elig.Console {version}");
+            return;
+        }
+
         System.Console.WriteLine("=== EDI 270/271 Eligibility Verification System ===\n");
 
-        // Load configuration
-        var configuration = new ConfigurationBuilder()
-            .SetBasePath(Directory.GetCurrentDirectory())
-            .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
-            .Build();
+        // Load configuration: built-in defaults, then appsettings.json beside the program, then appsettings.json in
+        // the current folder (the last one found wins). The program is one self-extracting file, so the settings
+        // are never read from AppContext.BaseDirectory, which is the folder it unpacks to.
+        var programDir = Path.GetDirectoryName(Environment.ProcessPath) ?? Directory.GetCurrentDirectory();
+        var builder = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["ConnectionStrings:EligibilityDb"] =
+                    "Server=localhost;Database=EligibilityVerification;Trusted_Connection=True;TrustServerCertificate=True;"
+            })
+            .AddJsonFile(Path.Combine(programDir, "appsettings.json"), optional: true, reloadOnChange: false);
+        var currentDir = Directory.GetCurrentDirectory();
+        if (!string.Equals(Path.GetFullPath(currentDir), Path.GetFullPath(programDir), StringComparison.Ordinal))
+            builder.AddJsonFile(Path.Combine(currentDir, "appsettings.json"), optional: true, reloadOnChange: false);
+        var configuration = builder.Build();
 
         var connectionString = configuration.GetConnectionString("EligibilityDb");
         var senderId = configuration["EdiSettings:SenderId"] ?? "SENDER123";

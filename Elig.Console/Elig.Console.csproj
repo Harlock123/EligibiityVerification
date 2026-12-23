@@ -11,8 +11,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Copied beside the program, but left out of the single-file download: the settings are read from the
+         current folder or from beside the program, never from the folder a single file unpacks to. -->
     <None Update="appsettings.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </None>
   </ItemGroup>
 
@@ -21,6 +24,9 @@
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <Version>0.1.0</Version>
+    <!-- The icon: drawn in Assets/AppIcon.svg, rendered by Assets/make-icons.sh. -->
+    <ApplicationIcon>Assets/AppIcon.ico</ApplicationIcon>
   </PropertyGroup>
 
 </Project>

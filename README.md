@@ -41,6 +41,25 @@ The SQL schema (`DBScripts/eligibility_verification_schema_mssql.sql`) includes:
 - `response_status_history` - Tracks response status changes
 - `transaction_error_log` - Error logging
 
+## Download
+
+Each release ([Releases](https://github.com/Harlock123/EligibiityVerification/releases); `latest` is the newest
+build of `Main`) has one download per system: the program as a single file with everything inside (no .NET to
+install), `appsettings.json` beside it, and this README. It still needs the SQL Server database below.
+
+- **Windows** (`win-x64`, `win-arm64`): unzip, edit `appsettings.json`, and run `Elig.Console.exe` in a terminal.
+- **macOS** (`osx-arm64` for Apple silicon, `osx-x64` for Intel): untar, edit `appsettings.json`, and run
+  `./Elig.Console` in Terminal. It isn't signed with an Apple developer ID, so the first time macOS won't run it:
+  open **System Settings › Privacy & Security**, scroll down to the note about Elig.Console and click
+  **Open Anyway**, then run it again. If that note doesn't appear, clear the download mark once, in the folder you
+  unpacked it to: `xattr -d com.apple.quarantine Elig.Console`.
+- **Linux** (`linux-x64`, `linux-arm64`): untar, edit `appsettings.json`, and run `./Elig.Console`.
+
+`Elig.Console --version` prints the version and exits. Settings are read from `appsettings.json` beside the
+program, then from `appsettings.json` in the current folder (which wins); with neither, it uses
+`Server=localhost` with Windows authentication. On Linux and macOS, `Trusted_Connection=True` needs Kerberos, so
+use `User Id=...;Password=...` in the connection string instead (and keep that file out of the repository).
+
 ## Setup Instructions
 
 ### 1. Database Setup
